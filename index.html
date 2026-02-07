@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manaram Prashasthi | Creative Portfolio</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg: #0a0b10; /* Deep Dark Background */
+            --surface: rgba(255, 255, 255, 0.03);
+            --accent: #00d2ff;
+            --text-main: #ffffff;
+            --text-sub: #a0a6b1;
+            --glass: rgba(20, 22, 28, 0.6);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.8);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(0, 210, 255, 0.07) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(108, 92, 231, 0.07) 0%, transparent 40%);
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 20px 8%;
+            background: rgba(10, 11, 16, 0.8);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--glass-border);
+            position: sticky; top: 0; z-index: 1000;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem; font-weight: 900;
+            background: linear-gradient(to right, #fff, var(--accent));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+
+        .nav-right { display: flex; gap: 15px; }
+
+        .btn {
+            padding: 10px 22px; border-radius: 12px;
+            text-decoration: none; font-weight: 600; font-size: 0.9rem;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid var(--glass-border);
+            display: flex; align-items: center; gap: 8px;
+        }
+
+        .btn-cv { background: var(--text-main); color: #000; border: none; }
+        .btn-email { background: var(--surface); color: var(--text-main); backdrop-filter: blur(5px); }
+        .btn-wa { background: #25D366; color: #fff; border: none; }
+
+        .btn:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(0,0,0,0.4); opacity: 0.9; }
+
+        /* --- HERO --- */
+        .hero { padding: 100px 20px; text-align: center; position: relative; }
+        
+        .hero-content {
+            max-width: 850px; margin: 0 auto;
+            padding: 60px 40px; border-radius: 40px;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            box-shadow: var(--shadow);
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 8vw, 4rem);
+            line-height: 1.1; margin-bottom: 20px;
+            background: linear-gradient(to bottom, #fff, #b0b0b0);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+
+        .hero h2 {
+            color: var(--accent); font-size: 1rem;
+            text-transform: uppercase; letter-spacing: 4px; margin-bottom: 15px;
+            font-weight: 800;
+        }
+
+        .hero p { color: var(--text-sub); font-size: 1.2rem; max-width: 600px; margin: 0 auto; line-height: 1.6; }
+
+        /* --- TABS --- */
+        .tab-section { padding: 40px 0; }
+        .tab-container {
+            display: flex; justify-content: center; gap: 12px;
+            flex-wrap: wrap; margin-bottom: 50px;
+        }
+
+        .tab-btn {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--glass-border);
+            color: var(--text-sub);
+            padding: 12px 28px; border-radius: 100px;
+            cursor: pointer; font-weight: 600; transition: 0.3s;
+        }
+
+        .tab-btn:hover { border-color: var(--accent); color: #fff; }
+        .tab-btn.active {
+            background: var(--accent); color: #000;
+            border-color: var(--accent);
+            box-shadow: 0 10px 25px rgba(0, 210, 255, 0.4);
+        }
+
+        /* --- GRID & CARDS --- */
+        .grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+            gap: 30px; padding: 0 8% 100px; max-width: 1600px; margin: 0 auto;
+            display: none;
+        }
+
+        .card {
+            background: var(--glass);
+            border-radius: 24px; overflow: hidden;
+            border: 1px solid var(--glass-border);
+            transition: all 0.4s ease;
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow);
+        }
+
+        .card:hover {
+            transform: translateY(-12px);
+            border-color: var(--accent);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .video-container { position: relative; padding-bottom: 56.25%; background: #000; }
+        .video-container iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; }
+
+        .card-body { padding: 25px; }
+        .card-body h3 { font-size: 1.3rem; font-family: 'Playfair Display', serif; color: var(--text-main); }
+
+        footer {
+            padding: 60px; text-align: center; border-top: 1px solid var(--glass-border);
+            color: var(--text-sub); font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .nav-right { display: none; }
+            .grid { grid-template-columns: 1fr; padding: 0 20px 60px; }
+            .hero-content { padding: 40px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">MANARAM.</div>
+        <div class="nav-right">
+            <a href="https://drive.google.com/uc?export=download&id=1tK4vSh4NlP_37cAAmSHa7BI81T1YHH4t" class="btn btn-cv">Download CV</a>
+            <a href="mailto:manarampreshasthica@gmail.com" class="btn btn-email">Email</a>
+            <a href="https://wa.me/94703872460" class="btn btn-wa">WhatsApp</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h2>Editor & Motion Designer</h2>
+            <h1>I'am <br>Manaram prashathi.</h1>
+            <p>The Creative & Aesthetic Vibe
+Turning raw moments into digital memories.</p>
+        </div>
+    </section>
+
+    <section class="tab-section">
+        <div class="tab-container">
+            <button class="tab-btn active" onclick="openTab(event, 'vids')">Video Edits</button>
+            <button class="tab-btn" onclick="openTab(event, 'anim')">Animations</button>
+            <button class="tab-btn" onclick="openTab(event, 'graph')">Graphics</button>
+            <button class="tab-btn" onclick="openTab(event, '3d')">3D Works</button>
+        </div>
+
+        <div id="vids" class="grid" style="display: grid;">
+            <div class="card"><div class="video-container"><iframe src="https://drive.google.com/file/d/1b10-qPmg0xOIP8XFLTjmR3o7mGLfveto/preview"></iframe></div><div class="card-body"><h3>Color Grade</h3></div></div>
+            <div class="card"><div class="video-container"><iframe src="https://drive.google.com/file/d/1SdUSB86LccUK5jBZPAkN4P9Ja85KLAxQ/preview"></iframe></div><div class="card-body"><h3>fanta dance</h3></div></div>
+            <div class="card"><div class="video-container"><iframe src="https://drive.google.com/file/d/1NJBTo2Gc6dUqlvU3iMhv5I8D-Xpv0-s4/preview"></iframe></div><div class="card-body"><h3>tik tok</h3></div></div>
+            <div class="card"><div class="video-container"><iframe src="https://drive.google.com/file/d/12NbAeBPwB5M6WQmjMtMQurNcH2r0sZF6/preview"></iframe></div><div class="card-body"><h3>wedding short</h3></div></div>
+            <div class="card"><div class="video-container"><iframe src="https://drive.google.com/file/d/1_PU9qd3ZgGXCO4vk-SGNyxB61nJufI5K/preview"></iframe></div><div class="card-body"><h3>wedding tiktok</h3></div></div>
+            <div class="card"><div class="video-container"><iframe src="https://drive.google.com/file/d/1Esp_OLKskhCohW1HB4WvCaqgr1_QpSkd/preview"></iframe></div><div class="card-body"><h3>wedding short</h3></div></div>
+            <div class="card"><div class="video-container"><iframe src="https://drive.google.com/file/d/1hnvND8UW83pIEDk7xGrwmf2_GNMZIH9D/preview"></iframe></div><div class="card-body"><h3>Zootopia cuts</h3></div></div>
+            <div class="card"><div class="video-container"><iframe src="https://drive.google.com/file/d/11_2nWoiE3Jws4MEwdWvQbrbrFt2RQgWa/preview"></iframe></div><div class="card-body"><h3>sample wedding</h3></div></div>
+        </div>
+
+        <div id="anim" class="grid">
+            <div class="card"><div class="video-container"><iframe src="https://drive.google.com/file/d/1pe6O2-8XtRAzFo_RHriP2oJwLkavTkVW/preview"></iframe></div><div class="card-body"><h3>sewing Logo Animation</h3></div></div>
+            <div class="card"><div class="video-container"><iframe src="https://drive.google.com/file/d/120u4ONKHIfTe1Cm7uL8WhaSOeUoaVAsH/preview"></iframe></div><div class="card-body"><h3>hair oil</h3></div></div>
+            <div class="card"><div class="video-container"><iframe src="https://drive.google.com/file/d/1R-dElSxyInpLtcDW9D7naG_VAdaSljip/preview"></iframe></div><div class="card-body"><h3>simple cartoon</h3></div></div>
+            <div class="card"><div class="video-container"><iframe src="https://drive.google.com/file/d/1xG-ylXLlP-TnVD8AXbdzxWy0wXsUvTVb/preview"></iframe></div><div class="card-body"><h3>Next card</h3></div></div>
+            <div class="card"><div class="video-container"><iframe src="https://drive.google.com/file/d/1slM1OZ5tTKOqaegdm7GQ77a-uSrLRkLZ/preview"></iframe></div><div class="card-body"><h3>poson animation</h3></div></div>
+            <div class="card"><div class="video-container"><iframe src="https://drive.google.com/file/d/1Oh1IBw5yors_arUZotldrNi5NIpMXd4f/preview"></iframe></div><div class="card-body"><h3>product animation</h3></div></div>
+            <div class="card"><div class="video-container"><iframe src="https://drive.google.com/file/d/1ulvYczGMWjKNUiW5yFMo4JyQYRT20JHq/preview"></iframe></div><div class="card-body"><h3>product animation</h3></div></div>
+        </div>
+
+        <div id="graph" class="grid">
+            <div class="card"><div class="video-container"><iframe src="https://drive.google.com/file/d/1RKhR91lVjnM4oXwjtJ4sBTFZVfe-se_T/preview"></iframe></div><div class="card-body"><h3>my logo design</h3></div></div>
+            <div class="card"><div class="video-container"><iframe src="https://drive.google.com/file/d/1rS4rv5f4NdZkKHWix3o_39q7nPldrukI/preview"></iframe></div><div class="card-body"><h3>blend tool</h3></div></div>
+            <div class="card"><div class="video-container"><iframe src="https://drive.google.com/file/d/14EOYUnHtRlx_rmRfA7jhyq9DT-mqWvhA/preview"></iframe></div><div class="card-body"><h3>my logo disign</h3></div></div>
+            <div class="card"><div class="video-container"><iframe src="https://drive.google.com/file/d/1N1wV0QH46_evRBZJAFelqlLTjEhNlGrC/preview"></iframe></div><div class="card-body"><h3>poster</h3></div></div>
+            <div class="card"><div class="video-container"><iframe src="https://drive.google.com/file/d/16gKORepmoaJt91ooycXPkattVs5Gabv5/preview"></iframe></div><div class="card-body"><h3>birth day card</h3></div></div>
+            <div class="card"><div class="video-container"><iframe src="https://drive.google.com/file/d/1EqfbHPn6eA8U4GqEi9nNoFtHiY78hL9U/preview"></iframe></div><div class="card-body"><h3>banner</h3></div></div>
+        </div>
+
+        <div id="3d" class="grid">
+            <div style="grid-column: 1/-1; text-align: center; color: var(--text-sub); padding: 50px;">
+                3D Projects coming soon...
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Manaram Prashasthi. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        function openTab(evt, tabName) {
+            let i, grids, buttons;
+            grids = document.getElementsByClassName("grid");
+            for (i = 0; i < grids.length; i++) grids[i].style.display = "none";
+            buttons = document.getElementsByClassName("tab-btn");
+            for (i = 0; i < buttons.length; i++) buttons[i].classList.remove("active");
+            document.getElementById(tabName).style.display = "grid";
+            evt.currentTarget.classList.add("active");
+        }
+    </script>
+</body>
+</html>
